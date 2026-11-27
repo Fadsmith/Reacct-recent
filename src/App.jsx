@@ -1,33 +1,30 @@
-import React from 'react'
-import Last from './Last'
-import Headinng from './Headinng'
-import Emm from './Emm'
-import Final from './Final'
+import React, { useState } from 'react';
+import Last from './Last';
+import Emm from './Emm';
+import Final from './Final';
+import Form from "./Form";
+import Todo from './Todo';
+import Header from './Header';
+import Aipshop from './Aipshop'
+import Shoppingcart from "./Shoppingcart";
+import { Route,Routes,BrowserRouter} from "react-router-dom";
 
-const App = () => {
+
+const Home = () => {
   return (
-    <div>
-      <div className='bg-fuchsia-900 gap-5 flex justify-center text-blue-600' >
-        <button>Home</button>
-        <button>Jobs</button>
-        <button>Service</button>
-        <button>Appliction</button>
-        <button className='text-black  bg-white py-2 px-1 rounded'>Login</button> 
-      </div>
-    
-      <Headinng/>
-      <div className="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-8">
-        <div className="flex-1">
-          <Last />
-        </div>
-        <div className="flex-1">
-          <Emm />
-        </div>
-      </div>
-        <Final/>
-    </div>
-      
-  )
-}
+    <BrowserRouter>
+      <Header/>
+      {/* {<Body/>} */}
+     <Routes>
+      <Route path='/' element={<Final/>}/>
+      <Route path='/todo' element={<Todo/>}/>
+      <Route path='/form' element={<Form/>}/>
+      <Route path='/Aipshop' element={<Aipshop/>}/>
+      <Route path='/shoppingcart' element={<Shoppingcart/>}/>
 
-export default App
+     </Routes>
+    </BrowserRouter>
+  );
+};
+
+export default Home; 
