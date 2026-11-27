@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+ import React, { useEffect, useState } from 'react'
 import { data } from 'react-router-dom'
 
 const Aipshop = () => {
@@ -9,7 +9,7 @@ const Aipshop = () => {
   useEffect(()=> {
     const getDatafromApi =() =>{
       try {
-        fetch('https://jsonplaceholder.typicode.com/posts')
+        fetch('https://jsonplaceholder.typicode.com/photos')
         .then(response => response.json())
         .then(data => { 
           const mindat = data.slice(0,29)
@@ -26,23 +26,32 @@ const Aipshop = () => {
 
     getDatafromApi()
     },[])
+return (
+    <div className="p-6">
+      <h1 className="text-2xl font-bold mb-4">This is your aipshop page</h1>
 
-  return (
-    <div>
-      <h1>This is your aipshop page</h1>
-      {loading ? <h1>Loading .......</h1> :  
-      <ul className='flex flex-wrap gap-3 justify-between'>
-        {ourData.map((eachData)=>(
-          <li key={eachData.id} className='p-4 bg-blue-400 text-center w-[300px]'>
-            <p> {eachData.id}</p>
-          <p className='font-bold'>  {eachData.title} </p>
-          <p>{eachData.body}</p>
-
-          </li>
-
-        ))}
-      </ul>}
-     
+      {loading ? (
+        <p className="text-lg">Loading.......</p>
+      ) : (
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+          {ourData.map((eachData) => (
+            <li
+              key={eachData.id}
+              className="p-4 bg-blue-400 text-center rounded-lg flex flex-col items-center gap-2"
+            >
+              {eachData.thumbnailUrl && (
+                <img
+                  src={eachData.thumbnailUrl}
+                  alt={eachData.title}
+                  className="w-24 h-24 object-cover rounded"
+                />
+              )}
+              <p className="font-medium">{eachData.title}</p>
+       
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   )
 }
